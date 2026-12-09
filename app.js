@@ -24,12 +24,7 @@ const PORT = process.env.PORT || config.get("port") || 5000;
 
 async function start() {
   try {
-    await mongoose.connect(process.env.MONGODB_URI || config.get("mongoUri"), {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-      useCreateIndex: true,
-      useFindAndModify: false,
-    });
+    await mongoose.connect(process.env.MONGODB_URI || config.get("mongoUri"));
     app.listen(PORT, () => console.log(`App has been started on port ${PORT}...`));
   } catch (e) {
     console.log("Server Error", e.message);
